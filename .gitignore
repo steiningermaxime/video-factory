@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# working outputs (renders, checks)
+engine/render/
+engine/qc/
+qc/
+
+# generated narration: keep the folder, not the audio
+engine/public/voice/*/
+
+# heavy episode videos (the rest of final/<episode>/ is kept)
+final/**/video*.mp4
+
+# render lock (a directory)
+.render-lock/
+
+# secrets
+*.key
+.env
+
+# system and Python
+.DS_Store
+__pycache__/

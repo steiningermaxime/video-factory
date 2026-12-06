@@ -1,0 +1,29 @@
+{
+ "note": "Example quiz (general knowledge): 5 questions, 2 medium, 2 hard, 1 expert; answers A B C A C. Keys: q<n> is the question read aloud, a<n> the answer said after the countdown. Piper example (local, free): replace \"engine\" with {\"piper\": {\"model\": \"voices/en_US-lessac-medium.onnx\", \"length_scale\": 0.95}}.",
+ "engine": {
+  "elevenlabs": {
+   "voice_id": "<your voice id>",
+   "model_id": "eleven_v4",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+   }
+  }
+ },
+ "lines": {
+  "00-signature": "[excited] Ready for this?",
+  "00-challenge": "[playful] Five questions. Zero mistakes?",
+  "q1": "[curious] Which planet is the largest?",
+  "a1": "[excited] Jupiter!",
+  "q2": "[playful] The chemical symbol for gold?",
+  "a2": "[warm] Au, from the Latin aurum!",
+  "q3": "[dramatic] Level hard! How many hearts does an octopus have?",
+  "a3": "[impressed] Three!",
+  "q4": "[curious] How many bones in an adult human body?",
+  "a4": "[excited] Two hundred and six!",
+  "q5": "[dramatic] Expert level... Which planet has the shortest day?",
+  "a5": "[amazed] Jupiter, under ten hours!",
+  "99-closing": "[warm] Now you know!",
+  "99-score": "[curious] Your score out of five? [excited] Tell me in the comments, and follow for the next quiz!"
+ }
+}

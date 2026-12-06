@@ -1,0 +1,23 @@
+{
+ "note": "Example anecdote (science fact): the Moon drifts away from Earth by about 3.8 cm a year, measured by firing lasers at the reflectors left by the Apollo missions. One line per shot; one performance tag per line, never the same twice in a row. Generate with: python3 tools/voice.py engine/scripts/example-anecdote.voice.json engine/public/voice/example-anecdote",
+ "engine": {
+  "elevenlabs": {
+   "voice_id": "<your voice id>",
+   "model_id": "eleven_v4",
+   "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+   }
+  }
+ },
+ "lines": {
+  "01-signature": "[excited] Ready for this?",
+  "02-hook": "[dramatic] The Moon is running away from us.",
+  "03-guess": "[curious] A few millimetres a year? [playful] Wrong!",
+  "04-number": "[impressed] Almost four centimetres, every single year.",
+  "05-mirrors": "[amazed] Apollo astronauts left mirrors up there. We fire lasers at them and time the echo.",
+  "06-nails": "[warm] That's about as fast as your fingernails grow.",
+  "07-closing": "[warm] Now you know!",
+  "08-question": "[curious] So how far away is the Moon? Tell me in the comments, and follow for more!"
+ }
+}

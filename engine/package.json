@@ -1,0 +1,20 @@
+{
+  "name": "video-factory-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Theme-agnostic Remotion engine for vertical short videos (anecdote and quiz formats, subtitles, thumbnails).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.547",
+    "typescript": "^7.0.2"
+  }
+}
