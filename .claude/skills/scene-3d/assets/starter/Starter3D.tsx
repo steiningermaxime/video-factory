@@ -54,8 +54,9 @@ const life = (t: number, from: number, to = Infinity) => {
   return {o: clamp((t - from) / 0.07) * (1 - out), s: 0.72 + 0.28 * overshoot((t - from) / 0.24, 2.4), dy: -34 * out};
 };
 type LineProps = {id: string; block: string; y: number; size: number; x?: number; width?: number; colour?: string; o?: number; s?: number; dy?: number; kind?: string; children: React.ReactNode};
-/** One line of text centred on x, in a reserved box: nothing around it moves when it appears or changes. */
-const Line: React.FC<LineProps> = ({id, block, y, size, x = AX, width = 860, colour = WHITE, o = 1, s = 1, dy = 0, kind = 'title', children}) =>
+/** One line of text centred on x (by default the axis of the frame), in a reserved box: nothing around it moves when it
+ *  appears or changes. A text that is too wide gets smaller or is split in two lines; it is never pushed sideways. */
+const Line: React.FC<LineProps> = ({id, block, y, size, x = AX, width = GRID.width, colour = WHITE, o = 1, s = 1, dy = 0, kind = 'title', children}) =>
   o <= 0 ? null : (
     <div style={{position: 'absolute', left: x - width / 2, width, top: y, height: Math.round(size * 1.06), textAlign: 'center', pointerEvents: 'none'}}>
       <span data-t={id} data-block={block} data-kind={kind} data-size={size} style={{display: 'inline-block', fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.06, letterSpacing: '-0.03em', color: colour, whiteSpace: 'nowrap', opacity: o, transform: `translateY(${dy}px) scale(${s})`, textShadow: SHADOW}}>
@@ -76,7 +77,7 @@ const Subtitles: React.FC<{t: number}> = ({t}) => {
   const k = easeOut((t - group.from) / 0.1);
   const size = GRID.subtitles.size;
   return (
-    <div style={{position: 'absolute', left: AX - 430, width: 860, top: GRID.subtitles.y - 52, height: 104, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+    <div style={{position: 'absolute', left: AX - GRID.width / 2, width: GRID.width, top: GRID.subtitles.y - 52, height: 104, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
       <span data-t={`subtitle-${Math.round(group.from * 100)}`} data-block="subtitle" data-kind="subtitle" data-size={size} style={{display: 'inline-block', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.1, letterSpacing: '-0.02em', opacity: 0.3 + 0.7 * k, transform: `translateY(${(1 - k) * 14}px)`, textShadow: OUTLINE}}>
         {group.words.map((w, i) => {
           const said = t >= w.from, current = said && t < w.to;
@@ -101,6 +102,8 @@ const Guides: React.FC = () => (
     <div style={{position: 'absolute', left: GRID.x0, top: GRID.titles.y0, width: GRID.x1 - GRID.x0, height: GRID.titles.y1 - GRID.titles.y0, border: '1px dashed rgba(0,255,255,0.8)', boxSizing: 'border-box'}} />
     <div style={{position: 'absolute', left: GRID.x0, top: GRID.subject.y0, width: GRID.x1 - GRID.x0, height: GRID.subject.y1 - GRID.subject.y0, border: '1px dashed rgba(255,0,255,0.7)', boxSizing: 'border-box'}} />
     <div style={{position: 'absolute', left: GRID.x0, top: GRID.subtitles.y, width: GRID.x1 - GRID.x0, height: 0, borderTop: '1px dashed rgba(0,255,0,0.8)'}} />
+    {/* the axis of the frame: every centred text and the subject at rest straddle it */}
+    <div style={{position: 'absolute', left: GRID.axis - 1, top: 0, width: 2, height: H, background: 'rgba(255,255,255,0.85)'}} />
   </>
 );
 
@@ -142,7 +145,7 @@ export const Starter3D: React.FC<Props> = ({guides, times, no3d, measure, q}) =>
       {no3d ? null : <Canvas world={world} t={t} />}
       {/* the top of the frame darkens a little under the titles; the corners close slightly (vignette) */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,8,16,0.5) 0px, rgba(4,8,16,0.26) 380px, rgba(4,8,16,0) 640px)'}} />
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 48% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.34) 100%)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.34) 100%)'}} />
       <Line id="title" block="title" y={270} size={150} colour={GOLD} o={title.o} dy={title.dy} s={title.s * punch(t - BEAT.land, 0.2, 0.4)}>IMPACT</Line>
       <Line id="label" block="label" kind="label" y={Math.max(GRID.titles.y1 + 10, p.y - 40)} x={Math.min(GRID.x1 - 160, Math.max(GRID.x0 + 160, p.x))} width={320} size={64} o={label.o} dy={label.dy} s={label.s}>+1</Line>
       <Line id="title2" block="title2" y={270} size={150} o={title2.o} dy={title2.dy} s={title2.s}>JUMP</Line>

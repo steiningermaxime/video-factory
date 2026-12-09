@@ -1,7 +1,8 @@
 // Automatic check of the placement of a composition's texts.
 // Renders the whole composition WITHOUT the 3D (fast), records frame by frame the real rectangle of every text marked
 // data-t (see Starter3D.tsx) and the projected box of the subject, then checks the grid:
-//   safe zone, minimum size, text over text, text over subject, number of simultaneous blocks, reading time.
+//   safe zone, centring on the axis of the frame, minimum size, text over text, text over subject, number of
+//   simultaneous blocks, reading time.
 // Run from engine/: node sandbox/<name>/measure.mjs <output folder>
 // Variables: COMP (id of the composition, default: starter-3d), PUBLIC (public folder, default: an empty one).
 // Output: <folder>/measure.json (raw record) and <folder>/report.txt; exit code 1 if an anomaly remains.
@@ -21,6 +22,9 @@ fs.mkdirSync(output, {recursive: true});
 const FPS = 30;
 // the same numbers as GRID in plan.ts, which mirror SAFE in engine/src/core/layout.ts (left 64, right 940, top 190, bottom 1600)
 const ZONE = {x0: 64, x1: 940, y0: 190, y1: 1600};
+const AXIS = 540; // the middle of the frame: axis of the titles and the subtitles
+const CENTRE = 6; // tolerated gap between the middle of a text and the axis, in pixels
+const FREE = ['label']; // kinds that follow an object: not held to the axis
 const MIN = {title: 46, label: 32, subtitle: 58}; // minimum sizes, in pixels, per kind
 const MAX_BLOCKS = 2; // simultaneous text blocks, subtitle not counted
 const VISIBLE = 0.5; // a text counts as soon as it is half opaque
@@ -58,11 +62,16 @@ const note = (rule, f, detail) => {
 };
 const overlap = (a, b, m = 0) => a.x0 < b.x1 - m && b.x0 < a.x1 - m && a.y0 < b.y1 - m && b.y0 < a.y1 - m;
 const lives = new Map(); // text -> {from, to, kind, words}
-let maxBlocks = 0;
+let maxBlocks = 0, worstGap = 0;
 for (const fr of frames) {
   const seen = fr.texts.filter((x) => x.o >= VISIBLE && x.x1 > x.x0);
   for (const x of seen) {
     if (x.x0 < ZONE.x0 - MARGIN || x.x1 > ZONE.x1 + MARGIN || x.y0 < ZONE.y0 - MARGIN || x.y1 > ZONE.y1 + MARGIN) note('outside the zone', fr.f, `${x.id} [${x.x0},${x.y0} - ${x.x1},${x.y1}]`);
+    const gap = (x.x0 + x.x1) / 2 - AXIS;
+    if (!FREE.includes(x.kind)) {
+      worstGap = Math.max(worstGap, Math.abs(gap));
+      if (Math.abs(gap) > CENTRE) note('off-centre', fr.f, `${x.id}: middle ${Math.abs(gap).toFixed(0)} px ${gap > 0 ? 'right' : 'left'} of the axis [${x.x0},${x.y0} - ${x.x1},${x.y1}]`);
+    }
     if (x.size < (MIN[x.kind] ?? 46)) note('too small', fr.f, `${x.id}: ${x.size} px (${x.kind})`);
     const v = lives.get(x.id) ?? {from: fr.f, to: fr.f, kind: x.kind, words: (x.text ?? '').split(/\s+/).filter(Boolean).length || 1};
     v.to = fr.f;
@@ -96,9 +105,9 @@ const ranges = (list) => {
   }
   return r;
 };
-const lines = [`Frames recorded: ${frames.length}; different texts: ${lives.size}; simultaneous text blocks (subtitle aside): ${maxBlocks} at most`];
+const lines = [`Frames recorded: ${frames.length}; different texts: ${lives.size}; simultaneous text blocks (subtitle aside): ${maxBlocks} at most; gap between titles or subtitles and the axis x = ${AXIS}: ${worstGap.toFixed(1)} px at most`];
 let total = 0;
-for (const rule of ['outside the zone', 'too small', 'text over text', 'text over subject', `more than ${MAX_BLOCKS} blocks`, 'too brief']) {
+for (const rule of ['outside the zone', 'off-centre', 'too small', 'text over text', 'text over subject', `more than ${MAX_BLOCKS} blocks`, 'too brief']) {
   const l = anomalies.get(rule) ?? [];
   const p = ranges(l);
   total += p.length;

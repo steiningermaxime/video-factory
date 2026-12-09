@@ -80,7 +80,7 @@ Each account keeps a survey of neighbouring accounts in `accounts/<id>/research.
 - **A voice that acts**: every sentence of the narration carries an intention; a calm narration from start to finish is a defect.
 - **A thumbnail** per episode, with the title in the account's brand labels.
 - **Word-by-word subtitles** of everything the voice says, timed on the real instant of each word, with the spoken word highlighted (skill `staging`).
-- **Text**: readable without sound; safe zones respected (nothing important in the bottom 320 px or in the right-hand band; skill `art-direction`).
+- **Text**: readable without sound; safe zones respected (nothing important in the bottom 320 px or in the right-hand band; skill `art-direction`); centred texts centred on the middle of the frame, with equal margins (skill `motion-design`, "Text placement").
 - **Subscribe mention**: see section 7.
 - **Ending**: a question or a call to comment tied to the content (score, guess, personal experience).
 

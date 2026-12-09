@@ -120,17 +120,17 @@ The trial also showed what a first version lacks most: it is too dark. A nearly 
 
 ## Camera
 
-It is described by what it looks at and where the subject lands in the frame (`View` in `plan.ts`); keys interpolated without overshoot; off-centre framing to place the subject in the grid; breathing; shakes on impacts; whip pans between sets. Everything is in `motion-design`, `references/camera-and-transitions.md`.
+It is described by what it looks at and where the subject lands in the frame (`View` in `plan.ts`); keys interpolated without overshoot; framing moved in height to place the subject in its band, on the axis of the frame (x = 540); breathing; shakes on impacts; whip pans between sets. Everything is in `motion-design`, `references/camera-and-transitions.md`.
 
 ## Texts
 
-In HTML over the canvas, never inside the 3D scene: sharp at any size, measurable, on the grid. `GRID` in `plan.ts` mirrors `SAFE` and `SUBTITLE_TOP` of `engine/src/core/layout.ts`; if `layout.ts` changes, change `GRID` and the `ZONE` of `measure.mjs` too. A text pinned to an object takes its place from `project(t, point)` (without the shake), clamped to the grid. The placement rules are in `motion-design`; `measure.mjs` checks them on every frame without rendering the 3D (under a minute).
+In HTML over the canvas, never inside the 3D scene: sharp at any size, measurable, on the grid. Titles and subtitles are centred on the middle of the frame (`GRID.axis`, x = 540), like the subject at rest; the safe zone limits their width (`GRID.width`), it does not move their axis. `GRID` in `plan.ts` mirrors `SAFE`, `SUBTITLE_TOP`, `CENTER_X` and `CENTERED_WIDTH` of `engine/src/core/layout.ts`; if `layout.ts` changes, change `GRID` and the `ZONE` and `AXIS` of `measure.mjs` too. A text pinned to an object takes its place from `project(t, point)` (without the shake), clamped to the grid. The placement rules are in `motion-design`; `measure.mjs` checks them on every frame without rendering the 3D (under a minute).
 
-The starter draws its own demo subtitles so that the check can measure them. The engine's `Subtitles` component carries no `data-t` mark: when a scene uses it in place of the demo subtitles, add an empty stand-in box over the whole subtitle band, so that the check still sees it:
+The starter draws its own demo subtitles so that the check can measure them. The engine's `Subtitles` component carries no `data-t` mark: when a scene uses it in place of the demo subtitles, add an empty stand-in box over the whole subtitle band (centred on the frame, like the component), so that the check still sees it:
 
 ```tsx
 <div data-t="subtitles" data-block="subtitle" data-kind="subtitle" data-size={60}
-  style={{position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top: SUBTITLE_TOP, height: SAFE.bottom - SUBTITLE_TOP}} />
+  style={{position: 'absolute', left: CENTERED_LEFT, width: CENTERED_WIDTH, top: SUBTITLE_TOP, height: SAFE.bottom - SUBTITLE_TOP}} />
 ```
 
 ## Rendering
@@ -149,7 +149,7 @@ The checks of `motion-design`, plus these, specific to 3D:
 - no nearly white or nearly black frame in the transitions (an object against the lens);
 - no visible edge of the floor and no horizon line;
 - no flicker between two neighbouring frames (the sign of a kept state or of an unseeded random);
-- `measure.mjs` reports no anomaly, and on the stills with guides the subject sits in its band.
+- `measure.mjs` reports no anomaly (no text off-centre, outside the zone or over the subject), and on the stills with guides the texts and the subject at rest straddle the axis line and the subject sits in its band.
 
 And say in the report what nobody has seen: 3D is judged in motion by the user only.
 

@@ -25,7 +25,7 @@ Each shot has **one** intention and **one** move. A shot that zooms, turns and r
 A view is described by quantities that mean something on screen, not by the position of the camera (type `View` in `plan.ts`):
 
 - `target`, the point looked at; `dist`, the distance; `az`, the azimuth, and `el`, the elevation, in degrees;
-- `x`, `y`: **the place in the frame where the target lands**, in pixels. This is off-centre framing (`setViewOffset` in three.js). The subject is thus placed in the band the grid reserves for it (y between 480 and 1410) and on the axis of the texts (x = 502), instead of the centre of the frame, which titles and subtitles crowd;
+- `x`, `y`: **the place in the frame where the target lands**, in pixels. This is off-centre framing (`setViewOffset` in three.js). The subject is thus placed in the band the grid reserves for it (y between 480 and 1410): it is moved in height, out of the centre of the frame, which titles and subtitles crowd. In width it stays on the axis of the frame (x = 540), the same as the texts; a subject moved to one side is a choice of composition (making room for a second object), never a default setting;
 - `fov`, the field of view (28° in the trial: tight enough for objects not to distort); `roll`;
 - `aperture` (0 = everything sharp, 1 = very blurred background) and `focus`, an offset of the focus distance.
 

@@ -28,6 +28,7 @@ description: Define, apply or judge the art direction of an account (visual prin
 
 - **Readability**: no useful text below 46 px; small text is never written in the accent colour on the background, but in a light colour on an accent badge; any text over an image has a background, a halo or a shadow.
 - **Safe zones (1080×1920)**: the platforms draw their interface over the video (a tab bar at the top, a column of icons on the right, the caption and buttons in the bottom 320 px). Nothing important goes there. The limits are defined once, in `engine/src/core/layout.ts` (`SAFE`, `SUBTITLE_TOP`): use those constants, never hard-coded positions. Important text also ends above the subtitle band.
+- **Centring**: a centred text is centred on the middle of the frame (`CENTER_X`, x = 540), with the same margin on the left and on the right; the safe zone limits its width (`CENTERED_WIDTH`, 800 px), it does not move its axis. A left-aligned text keeps the same margin (`SAFE.left`) through the whole video. Detail and automatic check: skill `motion-design`, "Text placement".
 - **Line breaks set by hand**, never automatic wrapping; no text overflows.
 - **No visible edge of the set** (edge of a map, empty background, end of a texture): enlarge or fade it.
 - **Image rhythm**: hard cuts, a slow drift within a shot, at most one zoom per video and in under one second; the last shot returns to the framing of the first for the loop.
@@ -38,7 +39,7 @@ On the contact sheets from `tools/check_video.py`, in this order:
 
 1. Would the first frame stop a thumb? Is the visual principle visible without reading?
 2. Are there more colours than the palette allows?
-3. No text cut, overflowing, under another element, outside the safe zones, or too low in contrast.
+3. No text cut, overflowing, under another element, outside the safe zones, off-centre, or too low in contrast.
 4. The element the text talks about is visible at the same time as the text.
 5. Shots are distinguishable from one another as thumbnails.
 

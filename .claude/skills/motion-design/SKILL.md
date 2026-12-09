@@ -1,6 +1,6 @@
 ---
 name: motion-design
-description: Make a video dynamic and professional through animation (rhythm timed on the voice, easing, overshoot, squash and stretch, camera moves, whip pans and match cuts, animated text, text placement, choosing between 2D, 2.5D, 3D, particles, cut-out or imported animations). Use whenever a video is animated or re-animated, when a render feels soft, slow, static or amateur, when writing the brief of an animation with the right terms, or when deciding how to put an idea in motion, even if nobody says the word "animation".
+description: Make a video dynamic and professional through animation (rhythm timed on the voice, easing, overshoot, squash and stretch, camera moves, whip pans and match cuts, animated text, text placement, choosing between 2D, 2.5D, 3D, particles, cut-out or imported animations). Use whenever a video is animated or re-animated, when a render feels soft, slow, static or amateur, when texts are badly placed or off-centre, when writing the brief of an animation with the right terms, or when deciding how to put an idea in motion, even if nobody says the word "animation".
 ---
 
 # Motion design
@@ -32,7 +32,7 @@ In this order. Each step saves redoing the next one.
    | end of line `04-number` + 0.1 s | (silence) | Whip pan to the next set |
 
 3. **Choose one technique per video** in `references/techniques.md` (2D, 2.5D, 3D, particles, cut-out…). One dominant technique, two at most: mixing styles is what looks amateur.
-4. **Lay the text grid before animating** (see "Text placement"). The texts have their reserved place; the subject is framed in what remains.
+4. **Lay the text grid before animating** (see "Text placement"). The texts have their reserved place, centred on the middle of the frame; the subject is framed on the same axis, in what remains.
 5. **Tune on stills.** Six to twelve key times, rendered and assembled into one contact sheet, with the zone guides drawn. A full render is launched only when the sheet is right (`AGENTS.md`, "Test stills"; the 3D starter has its own fast script, `stills.mjs`).
 6. **Animate** with the rules of `references/motion.md`, then **frame and connect the shots** with `references/camera-and-transitions.md`.
 7. **Check**, then say what was checked and how (see "Checking").
@@ -55,10 +55,13 @@ What the trial showed not to do: titles that repeat the voice word for word (the
 
 ## Text placement
 
-It is the most frequent complaint, and the only one that measurement can eliminate.
+It is the most frequent complaint, and the only one that measurement can eliminate. **A badly placed text is seen before anything else**: a title that sits 25 px to one side is enough to look amateur, whatever the quality of the animation behind it. Placement is decided before animating, looked at on every contact sheet and measured before every delivery; a video with a text that is off-centre, outside the zone or over the subject is not delivered.
+
+- **Centred means centred on the frame.** The axis of titles and subtitles is the middle of the frame, x = 540 (`CENTER_X` in `layout.ts`), and the subject at rest is framed on that same axis. The safe zone limits the **width** of a text; it **never** moves its axis: the left and right margins are equal. A centred text is therefore 800 px wide at most (`CENTERED_WIDTH`, from 140 to 940). If it does not fit, make it smaller or split it in two lines; do not push it sideways. The trial centred everything on the middle of the free zone instead: the whole video sat a few dozen pixels to the left, and it was the first thing noticed.
+- **One axis and one alignment per video.** All titles and all subtitles share the same axis, and a given kind of text always comes back at the same height: titles do not wander from one shot to the next. A left-aligned text is a layout choice held through the whole video (the same margin everywhere, `SAFE.left`), never an accident. Only a label pinned to an object follows its object.
 
 - **One fixed grid, written in the code.** The limits are the ones of `engine/src/core/layout.ts`, which stay the reference: `SAFE` (x from 64 to 940, y from 190 to 1600) and `SUBTITLE_TOP` (1450). `GRID` in the 3D starter's `plan.ts` mirrors them. Why these numbers: the platforms do not cover the same areas. Figures gathered for the trial (December 2026), on a 1080 × 1920 frame: TikTok about 108 px at the top, 320 at the bottom, 120 on the right; Reels 210 / 310 / 84; Shorts 120 / 300 / 96. Interfaces change: when in doubt, `layout.ts` wins.
-- **Reserved bands**: titles at the top (y 250 to 560), the subject in the middle (480 to 1410), the subtitles in their band (1450 to 1600). The axis of centred texts is the middle of the free zone (x = 502), not the middle of the frame (540).
+- **Reserved bands**: titles at the top (y 250 to 560), the subject in the middle (480 to 1410), the subtitles in their band (1450 to 1600).
 - **Two text blocks at most at the same time**, subtitle not counted. A block is a title and what goes with it.
 - **A text does not move once it is placed**, and its place is reserved: nothing shifts around it when it appears. Only the entrance and the exit are animated.
 - **Never a text over the subject**, never the subject behind a text: move the framing of the subject up, not the subtitle down.
@@ -66,7 +69,9 @@ It is the most frequent complaint, and the only one that measurement can elimina
 - **Sizes**: no useful text under 46 px (skill `art-direction`); the hook titles of the trial were 110 to 170 px; subtitles 58 to 64 px in a heavy weight.
 - **Legibility**: every text over a picture has a shadow or a dark outline; the top of the frame is darkened by a discreet gradient under the titles.
 
-The check is automatic: every text carries a `data-t` attribute, and `measure.mjs` (in the starter of the skill `scene-3d`; it works for any composition that logs the same record as `Starter3D.tsx`, with or without 3D) records its rectangle frame by frame and reports texts outside the zone, overlaps, texts over the subject, too many blocks, texts shown too briefly.
+The check is automatic: every text carries a `data-t` attribute, and `measure.mjs` (in the starter of the skill `scene-3d`; it works for any composition that logs the same record as `Starter3D.tsx`, with or without 3D) records its rectangle frame by frame and reports: texts outside the zone, **off-centre** texts (the middle of a title or a subtitle more than 6 px away from the axis), overlaps, texts over the subject, too many blocks, texts shown too briefly. It also prints the largest gap to the axis it found. On the contact sheets, the guides draw the axis of the frame: a text or a subject at rest that does not straddle the line is fixed before any render.
+
+The measurement only sees the texts marked `data-t`. For a video that has none, check the centring by eye on stills with the axis drawn (`ffmpeg ... -vf "drawbox=x=539:y=0:w=2:h=1920:color=red:t=fill"`). The engine's own centred components (`Subtitles`, `Stamp`, `Counter`, the quiz countdown) sit on `CENTER_X`.
 
 ## Technical rules of Remotion
 
@@ -85,7 +90,7 @@ When an animation is handed to an agent (or described to oneself), the result is
 4. **The technique and the materials**: "stylised 3D, metallic gold and glazed ceramic, polished floor", not "nice".
 5. **The camera, shot by shot**, in the words of the trade: "slow push-in", "20° orbit", "whip pan to the right in 0.3 s", "close-up, shallow depth of field".
 6. **The transitions**: which one between each set, and the ban on fades to black.
-7. **The texts**: the grid, the exact list of texts, which ones are subtitles and which ones are titles.
+7. **The texts**: the grid, the axis (x = 540, the middle of the frame) and the maximum width, the exact list of texts, which ones are subtitles and which ones are titles, the height of each kind of text.
 8. **The numbers**: where they come from (one calculation file), no figure written twice.
 9. **The checks expected**, and what the report must tell apart: verified on the rendered file, verified on stills, not verified.
 10. **What is forbidden without the user's agreement**: any download, any added package, any voice generation, anything published.
@@ -98,7 +103,7 @@ On the rendered file: the `video-tester` agent and `tools/check_video.py` (forma
 - **frame-by-frame sequences** on every transition, every impact and the loop;
 - **the difference between consecutive frames** over the whole duration: an isolated spike is a one-frame jump (an object that flips at once), a zero is a frozen frame;
 - **very bright or very dark frames** in the transitions (an object that fills the lens gives one or two nearly white frames);
-- **`measure.mjs`** for the texts;
+- **`measure.mjs`** for the texts (zone, centring, overlaps, reading time): no anomaly at delivery, and the gap to the axis is quoted in the report;
 - every displayed number compared with its source.
 
 **What none of these checks sees**: motion at real speed, the smoothness of a whip pan, the effect of an impact, the voice by ear. The report says so in plain words, and the user watches the whole video before any new kind of video is published.

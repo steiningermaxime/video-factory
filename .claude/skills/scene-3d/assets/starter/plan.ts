@@ -15,10 +15,14 @@ const RAD = Math.PI / 180;
 // These numbers mirror engine/src/core/layout.ts (SAFE and SUBTITLE_TOP): if layout.ts changes, change them here too.
 // Platforms draw their interface over the video: TikTok about 108 px at the top, 320 at the bottom, 120 on the right;
 // Reels 210 / 310 / 84; Shorts 120 / 300 / 96. The grid fits in what stays free everywhere.
+// CENTRED MEANS CENTRED ON THE FRAME: the axis is x = 540 (CENTER_X in layout.ts). The free zone limits how wide a text
+// may be (equal margins on both sides); it never moves the axis. A text centred on the middle of the free zone (502)
+// looks crooked.
 export const GRID = {
   x0: 64, x1: 940, // every text fits between these two x positions (SAFE.left, SAFE.right)...
   y0: 190, y1: 1600, // ...and between these two y positions (SAFE.top, SAFE.bottom)
-  axis: 502, // vertical axis of centred texts: the middle of the free zone, not of the frame
+  axis: W / 2, // vertical axis of centred texts and of the subject at rest: the middle of the frame (CENTER_X, 540)
+  width: 800, // widest a centred text may be: 2 x (x1 - axis) (CENTERED_WIDTH)
   titles: {y0: 250, y1: 560}, // title band
   subject: {y0: 480, y1: 1410}, // the 3D subject is framed here (it ends above SUBTITLE_TOP - 20)
   subtitles: {y: 1525, size: 64}, // subtitles: centred on this line, inside the band SUBTITLE_TOP (1450) to SAFE.bottom (1600)
