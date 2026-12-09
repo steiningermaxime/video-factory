@@ -1,6 +1,6 @@
 ---
 name: staging
-description: Make a video come alive: objects placed on the scene (tokens, pinned markers, measured arrows, circles, counters, stamps), rhythm of appearance, word-by-word subtitles of the voice, "never a gap". Use to split a script into shots, when a video feels static, or before adding a new visual element to the engine.
+description: Make a video come alive with objects placed on the scene (tokens, pinned markers, measured arrows, circles, counters, stamps), rhythm of appearance, word-by-word subtitles of the voice, "never a gap". Use to split a script into shots, when a video feels static, or before adding a new visual element to the engine.
 ---
 
 # Staging

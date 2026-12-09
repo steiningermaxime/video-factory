@@ -1,6 +1,6 @@
 ---
 name: writing-scenario
-description: Write an episode in the "scenario" format ("What if…?", "X versus Y"): a hypothesis told on screen with verified figures. Use for this format, which is riskier than the others, and to decide whether a topic of this kind is acceptable.
+description: Write an episode in the "scenario" format ("What if…?", "X versus Y"), a hypothesis told on screen with verified figures. Use for this format, which is riskier than the others, and to decide whether a topic of this kind is acceptable.
 ---
 
 # Scenario format
