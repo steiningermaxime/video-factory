@@ -37,6 +37,9 @@ The **non-negotiable rules** (`FACTORY-SPEC.md`, section 1.1) and the **guardrai
 | Write a quiz | skill `writing-quiz` |
 | Write a "What if…?" episode | skill `writing-scenario` |
 | Split into shots, objects on screen, subtitles, gaps | skill `staging` |
+| Animate a video, make a render more dynamic, write an animation brief | skill `motion-design` |
+| Build a 3D scene (three.js) | skill `scene-3d` |
+| Speed up or tighten the voice, re-time the subtitles | skill `voice-pacing` |
 | Caption, credits, hashtags, thumbnail | skill `writing-caption` |
 | Test a rendered video | agent `video-tester` |
 | First comment under each video (write it, post it, pin it) | skill `first-comment` |

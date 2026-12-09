@@ -59,6 +59,9 @@ Why the cadence favours short formats: TikTok's creator rewards only pay for vid
 | `writing-quiz` | Questions, levels and timing of a quiz |
 | `writing-scenario` | "What if…?" episodes and their guardrails |
 | `staging` | Objects and rhythm on screen, word-by-word subtitles, "never a gap" |
+| `motion-design` | Animation: rhythm on the voice, motion, camera and transitions, text placement, choice of a technique, vocabulary for briefs |
+| `scene-3d` | A 3D scene in three.js (lighting, materials, camera, rendering), with a tested starter scene |
+| `voice-pacing` | Measuring and tightening the voice: gaps, speed, pauses, subtitle timing |
 | `art-direction` | Visual principle, palette, typography, safe zones; creating and judging an art direction |
 | `writing-caption` | Caption, credits, hashtags, thumbnail |
 | `publishing` | Browser publishing on TikTok, YouTube Shorts and Instagram |
@@ -163,9 +166,9 @@ The generic formats (`engine/src/formats/`) are theme-agnostic: they reuse the v
 | `FACTORY-SPEC.md` | Rules common to all accounts (this file) |
 | `AGENTS.md`, `CLAUDE.md` | Operating manual for AI agents |
 | `accounts/<id>/` | Everything specific to one account (section 10); `accounts/_template/` is the template of a new account |
-| `engine/` | Remotion project: `src/core/` (themes, subtitles, labels, stamp, counter, thumbnail, avatar, timing), `src/formats/` (generic anecdote and quiz), `src/accounts/<id>/` (account scenes), `src/Root.tsx`, `scripts/` (narration), `public/` (voice, account assets, countdown tick), `render/` (work renders, gitignored, moved to the Trash after publishing) |
+| `engine/` | Remotion project: `src/core/` (themes, subtitles, labels, stamp, counter, thumbnail, avatar, timing), `src/formats/` (generic anecdote and quiz), `src/accounts/<id>/` (account scenes), `src/Root.tsx`, `scripts/` (narration), `public/` (voice, account assets, countdown tick), `render/` (work renders, gitignored, moved to the Trash after publishing), `sandbox/<name>/` (trial scenes outside the shared code, created on demand: skill `scene-3d`) |
 | `qc/` | QC folders `qc/check-<episode>/` written by `tools/check_video.py` (work outputs, gitignored, moved to the Trash after publishing) |
-| `tools/` | `voice.py` (narration), `check_video.py` (automatic QC), `cleanup.py` (storage cleanup), `new_account.py` (account scaffolding), `make_tick.py` (the quiz countdown tick) |
+| `tools/` | `voice.py` (narration), `check_video.py` (automatic QC), `voice_pace.py` (pace of an existing narration: measure, tighten), `cleanup.py` (storage cleanup), `new_account.py` (account scaffolding), `make_tick.py` (the quiz countdown tick) |
 | `final/` | **One finished video per folder**, ready for validation |
 | `.claude/` | Agents (`account-<id>`, `video-tester`) and generic skills |
 

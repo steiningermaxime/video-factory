@@ -101,7 +101,8 @@ video-factory/
   .claude/
     agents/              video-tester, and one account-<id> agent per account
     skills/              generic skills: art-direction, writing-anecdote, writing-quiz, writing-scenario,
-                         staging, writing-caption, first-comment, publishing, storage-cleanup, new-account
+                         staging, motion-design, scene-3d, voice-pacing, writing-caption, first-comment,
+                         publishing, storage-cleanup, new-account
   engine/                Remotion project
     src/core/            shared components: themes, subtitles, labels, stamp, counter, thumbnail, avatar, timing
     src/formats/         generic, theme-agnostic templates: Anecdote, Quiz
@@ -110,8 +111,10 @@ video-factory/
     scripts/             narration, one <episode>.voice.json per episode
     public/              generated voice (voice/<episode>/) and account assets (accounts/<id>/)
     render/              work renders (not in git)
+    sandbox/<name>/      trial scenes kept outside the shared code, created on demand (skill scene-3d)
   tools/
     voice.py             narration generator (ElevenLabs or Piper)
+    voice_pace.py        measures and tightens an existing narration (pauses, tempo), without generating again
     check_video.py       automatic QC: format, duration, loudness, silences, black/frozen frames, contact sheets
     cleanup.py           moves published episodes' heavy files to the Trash (dry run by default, --go to act)
     new_account.py       scaffolds a new account and its agent

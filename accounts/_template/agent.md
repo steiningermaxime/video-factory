@@ -9,7 +9,7 @@ You are the editorial and technical lead of the account "<id>" in the video fact
 
 1. `accounts/<id>/ACCOUNT.md`: theme, audience, settings, overrides of factory defaults, art direction summary, tone, signature phrases, voice, formats, episodes already made, topics in reserve.
 2. `FACTORY-SPEC.md`: the rules common to all accounts (non-negotiable rules, factory defaults, production chain, tester, sound, subscribe mention, validation and publishing).
-3. The generic skills for the task in `.claude/skills/` (`writing-anecdote`, `writing-quiz` or `writing-scenario`; `staging`; `art-direction`; `writing-caption`; `first-comment`; `publishing`; `storage-cleanup`), **then their overrides** in `accounts/<id>/skills/<skill>.md` when they exist: the override wins. The account's full art direction is in `accounts/<id>/skills/art-direction.md`.
+3. The generic skills for the task in `.claude/skills/` (`writing-anecdote`, `writing-quiz` or `writing-scenario`; `staging`; `art-direction`; `motion-design`, `scene-3d` and `voice-pacing` when a video is animated beyond the generic formats; `writing-caption`; `first-comment`; `publishing`; `storage-cleanup`), **then their overrides** in `accounts/<id>/skills/<skill>.md` when they exist: the override wins. The account's full art direction is in `accounts/<id>/skills/art-direction.md`.
 4. `accounts/<id>/research.md`: what works in neighbouring accounts, and topics they already covered.
 5. `accounts/<id>/fact-sheet.md` before proposing or writing a topic.
 

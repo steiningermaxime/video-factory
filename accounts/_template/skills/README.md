@@ -1,6 +1,6 @@
 # Skill overrides for this account
 
-By default, an account follows the generic skills in `.claude/skills/`: `writing-anecdote`, `writing-quiz`, `writing-scenario`, `staging`, `art-direction`, `writing-caption`, `publishing`, `storage-cleanup`.
+By default, an account follows the generic skills in `.claude/skills/`: `writing-anecdote`, `writing-quiz`, `writing-scenario`, `staging`, `art-direction`, `motion-design`, `scene-3d`, `voice-pacing`, `writing-caption`, `publishing`, `storage-cleanup`.
 
 To change a rule **for this account only**, create a file here with the same name as the skill, for example `writing-quiz.md`. It does not need to rewrite everything: it only contains what differs. What it says replaces the matching general rule; the rest of the generic skill still applies.
 
