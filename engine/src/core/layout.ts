@@ -22,6 +22,17 @@ export const SAFE = {
 /** Usable width for a text block that starts at SAFE.left. */
 export const SAFE_WIDTH = SAFE.right - SAFE.left;
 
+/**
+ * Vertical axis of centred content: the middle of the frame. Centred means centred on the frame, with the same margin
+ * on both sides. The safe zone limits how wide a centred block may be; it never moves its axis (a block centred between
+ * SAFE.left and SAFE.right sits 38 px left of the middle of the picture, and it shows).
+ */
+export const CENTER_X = WIDTH / 2;
+/** Widest a centred block may be: it ends at SAFE.right and keeps the same margin on the left. */
+export const CENTERED_WIDTH = 2 * (SAFE.right - CENTER_X);
+/** Left edge of a centred block of full width. */
+export const CENTERED_LEFT = CENTER_X - CENTERED_WIDTH / 2;
+
 /** Where subtitles sit: their box always ends above SAFE.bottom. Other content should end above SUBTITLE_TOP - 20. */
 export const SUBTITLE_TOP = 1450;
 

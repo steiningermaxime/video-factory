@@ -10,7 +10,7 @@ import {AbsoluteFill, CalculateMetadataFunction, Easing, Img, useCurrentFrame} f
 import {Sfx, VoiceTrack} from '../core/audio';
 import {asset, Backdrop} from '../core/Backdrop';
 import {fitSize, Label, Signature, snap} from '../core/Label';
-import {FPS, SAFE, SAFE_WIDTH} from '../core/layout';
+import {CENTER_X, FPS, SAFE, SAFE_WIDTH} from '../core/layout';
 import {Subtitles} from '../core/Subtitles';
 import {alpha, bodyStyle, headlineStyle, resolveTheme, Theme} from '../core/themes';
 import {Cue, dur, estimateVoice, findWord, loadVoice, ramp, toFrames, VoiceData} from '../core/timing';
@@ -225,7 +225,7 @@ export const Quiz: React.FC<QuizProps> = (props) => {
           {q.image ? (
             <Countdown th={th} t={t} start={r.start} reveal={r.reveal} answer={'ABC'[q.answerIndex]} size={170} cx={SAFE.right - 101} cy={MIDDLE.top + MIDDLE.height - 101} />
           ) : (
-            <Countdown th={th} t={t} start={r.start} reveal={r.reveal} answer={'ABC'[q.answerIndex]} size={330} cx={SAFE.left + SAFE_WIDTH / 2} cy={MIDDLE.top + MIDDLE.height / 2} />
+            <Countdown th={th} t={t} start={r.start} reveal={r.reveal} answer={'ABC'[q.answerIndex]} size={330} cx={CENTER_X} cy={MIDDLE.top + MIDDLE.height / 2} />
           )}
 
           {/* choices A / B / C */}

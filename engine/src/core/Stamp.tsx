@@ -1,13 +1,13 @@
 import React from 'react';
 import {Easing, useCurrentFrame} from 'remotion';
-import {FPS, SAFE, SAFE_WIDTH} from './layout';
+import {CENTERED_LEFT, CENTERED_WIDTH, FPS} from './layout';
 import {headlineStyle, Theme} from './themes';
 import {ramp} from './timing';
 import {fitSize, snap} from './Label';
 
 /**
  * A rubber-stamp word slammed over the picture ("Wrong!", "Myth", "True"): it lands from 1.7x scale in 0.2 s,
- * slightly rotated, centred in the safe area. Dim the picture behind it in the template for more impact.
+ * slightly rotated, centred on the frame. Dim the picture behind it in the template for more impact.
  */
 export const Stamp: React.FC<{theme: Theme; from: number; to: number; text: string; size?: number; top?: number; rotate?: number}> = ({
   theme: th, from, to, text, size = 260, top = 760, rotate = -6,
@@ -17,9 +17,9 @@ export const Stamp: React.FC<{theme: Theme; from: number; to: number; text: stri
   if (!s) return null;
   const t = frame / FPS;
   const scale = ramp(t, from, from + 0.2, 1.7, 1, Easing.out(Easing.exp));
-  const fontSize = fitSize(text, size, SAFE_WIDTH - 120, 1, th.uppercaseHeadlines);
+  const fontSize = fitSize(text, size, CENTERED_WIDTH - 120, 1, th.uppercaseHeadlines);
   return (
-    <div style={{position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top, display: 'flex', justifyContent: 'center', opacity: s.out}}>
+    <div style={{position: 'absolute', left: CENTERED_LEFT, width: CENTERED_WIDTH, top, display: 'flex', justifyContent: 'center', opacity: s.out}}>
       <div
         style={{
           ...headlineStyle(th, fontSize), whiteSpace: 'nowrap', color: th.textOnAccent, background: th.accent,

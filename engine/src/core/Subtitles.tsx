@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import {FPS, SAFE, SUBTITLE_TOP} from './layout';
+import {CENTERED_LEFT, CENTERED_WIDTH, FPS, SUBTITLE_TOP} from './layout';
 import {alpha, fontFamily, Theme} from './themes';
 import {Cue, VoiceData, Word} from './timing';
 
@@ -29,7 +29,8 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 /**
  * Word-by-word subtitles of the narration. The current group of words is shown; the word being spoken sits on an
  * accent pill and grows slightly; words still to come are dimmed. Nothing is shown while the voice is silent.
- * The box is centred in the safe band (x 64 to 940) and ends above the bottom 320 px.
+ * The box is centred on the frame (x = 540), at most 800 px wide so that it stays left of the platform icons with the
+ * same margin on both sides, and ends above the bottom 320 px.
  */
 export const Subtitles: React.FC<{theme: Theme; cues: Cue[]; voice: VoiceData; top?: number; size?: number}> = ({theme: th, cues, voice, top = SUBTITLE_TOP, size = 60}) => {
   const t = useCurrentFrame() / FPS;
@@ -42,10 +43,10 @@ export const Subtitles: React.FC<{theme: Theme; cues: Cue[]; voice: VoiceData; t
   const current = groups.find((_, i) => tl < (groups[i + 1]?.[0].start ?? Infinity)) ?? groups[groups.length - 1];
   const enter = interpolate(tl, [current[0].start - 0.05, current[0].start + 0.08], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
-    <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
+    <div style={{position: 'absolute', left: CENTERED_LEFT, width: CENTERED_WIDTH, top, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
       <div
         style={{
-          display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, maxWidth: SAFE.right - SAFE.left,
+          display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, maxWidth: CENTERED_WIDTH,
           padding: '12px 18px 14px', borderRadius: 22, background: alpha(th.background, 0.86), boxShadow: `0 10px 34px ${th.shadow}`,
           opacity: enter, transform: `translateY(${(1 - enter) * 14}px)`,
         }}

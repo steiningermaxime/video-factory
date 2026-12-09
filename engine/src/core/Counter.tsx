@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, useCurrentFrame} from 'remotion';
-import {FPS, SAFE, SAFE_WIDTH} from './layout';
+import {CENTERED_LEFT, CENTERED_WIDTH, FPS, SAFE, SAFE_WIDTH} from './layout';
 import {headlineStyle, textShadow, Theme} from './themes';
 import {ramp} from './timing';
 import {fitSize, snap} from './Label';
@@ -42,13 +42,17 @@ export const Counter: React.FC<CounterProps> = ({
   const v = ramp(t, c0, c1, startValue, value, Easing.inOut(Easing.cubic));
   const fmt = new Intl.NumberFormat(locale, {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
   const final = `${prefix}${fmt.format(value)}${suffix}`;
-  const fontSize = fitSize(final, size, SAFE_WIDTH, 1, false);
+  // centred: on the middle of the frame, with equal margins; left-aligned: from the left margin of the text blocks
+  const centred = align === 'center';
+  const left = centred ? CENTERED_LEFT : SAFE.left;
+  const width = centred ? CENTERED_WIDTH : SAFE_WIDTH;
+  const fontSize = fitSize(final, size, width, 1, false);
   const small = {fontSize: fontSize * 0.5, letterSpacing: -1};
   return (
     <div
       style={{
-        position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top, textAlign: align, opacity: s.opacity,
-        transform: `scale(${1.1 - 0.1 * s.k})`, transformOrigin: align === 'center' ? 'center center' : 'left center',
+        position: 'absolute', left, width, top, textAlign: align, opacity: s.opacity,
+        transform: `scale(${1.1 - 0.1 * s.k})`, transformOrigin: centred ? 'center center' : 'left center',
       }}
     >
       <span style={{...headlineStyle(th, fontSize), color: color ?? th.accent, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', textShadow: textShadow(th), lineHeight: 1}}>
